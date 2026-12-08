@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Bot, HeartPulse, CheckCircle2, Mic, Activity, ShieldCheck, LineChart } from 'lucide-react';
+import { ExternalLink, Bot, HeartPulse, CheckCircle2, Mic, Activity, ShieldCheck, LineChart, ShieldAlert, Terminal } from 'lucide-react';
 import { triggerHaptic } from '../utils/haptics';
 
 const smithQuestions = [
@@ -68,15 +68,53 @@ const svanexaPhases = [
   }
 ];
 
+const mahoragaScans = [
+  {
+    id: "web-cors",
+    topic: "Web & CORS",
+    module: "Web Application & CORS Auditor",
+    target: "localhost:5173/api",
+    finding: "Permissive Cross-Origin Resource Sharing (CORS) policy reflecting wildcard origins with credentials enabled.",
+    cvss: "7.4",
+    severity: "High",
+    evidence: "Verified",
+    scanTime: "00:04:12"
+  },
+  {
+    id: "tls-headers",
+    topic: "TLS & Headers",
+    module: "SSL/TLS & Posture Scanner",
+    target: "localhost:5173",
+    finding: "Missing Content-Security-Policy (CSP) and HSTS headers; deploy strict script-src and Strict-Transport-Security.",
+    cvss: "6.1",
+    severity: "Medium",
+    evidence: "Verified",
+    scanTime: "00:02:48"
+  },
+  {
+    id: "sast-sca",
+    topic: "SAST & SCA",
+    module: "Source Code & Dependency Audit",
+    target: "package.json / src",
+    finding: "AST evaluation and manifest checks across npm, pip, cargo, go, and maven for CVEs and injection sinks.",
+    cvss: "5.3",
+    severity: "Medium",
+    evidence: "AST Proof",
+    scanTime: "00:03:05"
+  }
+];
+
 export default function Products() {
   const [smithIndex, setSmithIndex] = useState(0);
   const [svanexaPhaseIndex, setSvanexaPhaseIndex] = useState(0);
+  const [mahoragaIndex, setMahoragaIndex] = useState(0);
 
   const touchStartX = useRef(0);
   const touchEndX = useRef(0);
 
   const activeSmith = smithQuestions[smithIndex];
   const activeSvanexa = svanexaPhases[svanexaPhaseIndex];
+  const activeMahoraga = mahoragaScans[mahoragaIndex];
 
   const handleSmithSwipe = () => {
     const diff = touchStartX.current - touchEndX.current;
@@ -96,6 +134,17 @@ export default function Products() {
       triggerHaptic(8);
     } else if (diff < -45) {
       setSvanexaPhaseIndex((prev) => (prev - 1 + svanexaPhases.length) % svanexaPhases.length);
+      triggerHaptic(8);
+    }
+  };
+
+  const handleMahoragaSwipe = () => {
+    const diff = touchStartX.current - touchEndX.current;
+    if (diff > 45) {
+      setMahoragaIndex((prev) => (prev + 1) % mahoragaScans.length);
+      triggerHaptic(8);
+    } else if (diff < -45) {
+      setMahoragaIndex((prev) => (prev - 1 + mahoragaScans.length) % mahoragaScans.length);
       triggerHaptic(8);
     }
   };
@@ -472,6 +521,179 @@ export default function Products() {
                     <span>Visit Product</span>
                     <ExternalLink size={14} aria-hidden="true" />
                   </a>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* ========================================================================= */}
+          {/* PRODUCT 3: MAHORAGA AI */}
+          {/* ========================================================================= */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="glass-card p-5 sm:p-8 md:p-10 border border-white/[0.08] relative overflow-hidden rounded-2xl sm:rounded-3xl"
+          >
+            <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
+              {/* Left: Text & Info Column */}
+              <div className="lg:col-span-6 space-y-4 sm:space-y-5 flex flex-col justify-center min-w-0">
+                {/* Header Title with Icon */}
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-[#2563EB] shrink-0">
+                    <ShieldAlert size={20} aria-hidden="true" />
+                  </div>
+                  <div>
+                    <span className="text-[11px] text-[#2563EB] uppercase tracking-wider font-semibold block leading-none mb-1">Product 03</span>
+                    <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight leading-tight">MAHORAGA AI</h3>
+                  </div>
+                </div>
+
+                {/* Status Badge */}
+                <div className="w-fit inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-gray-200 text-xs font-medium">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                  Autonomous Penetration Agent
+                </div>
+
+                {/* Description */}
+                <p className="text-[#94A3B8] text-xs sm:text-sm md:text-base font-normal leading-relaxed">
+                  An autonomous AI cybersecurity &amp; vulnerability auditor for live web apps, APIs, source code, and dependencies with verified proofs and remediation diffs.
+                </p>
+
+                {/* Feature Highlights Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 pt-1">
+                  {[
+                    "8-Stage Verification Engine",
+                    "SAST, DAST & API Scanning",
+                    "OWASP & CVSS v3.1 Audits",
+                    "Zero False-Positive Proofs"
+                  ].map((feature) => (
+                    <div 
+                      key={feature} 
+                      className="flex items-center gap-2 p-2 sm:p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04] text-xs sm:text-sm text-gray-300 font-medium"
+                    >
+                      <CheckCircle2 size={14} className="text-[#2563EB] shrink-0" aria-hidden="true" />
+                      <span className="truncate">{feature}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Visit CTA Button */}
+                <div className="pt-2">
+                  <a 
+                    href="https://github.com/chakrichitteti24-afk/mahoraga-autonomous-penatration-agent" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    onClick={() => triggerHaptic(10)}
+                    className="btn-pill-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3 px-6 text-sm font-semibold active:scale-[0.98]"
+                    aria-label="Visit Mahoraga AI repository"
+                  >
+                    <span>Visit Product</span>
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Right: Interactive Product Mockup */}
+              <div 
+                className="lg:col-span-6 w-full min-w-0"
+                onTouchStart={(e) => { touchStartX.current = e.changedTouches[0].screenX; }}
+                onTouchEnd={(e) => { touchEndX.current = e.changedTouches[0].screenX; handleMahoragaSwipe(); }}
+              >
+                <div className="bg-[#0B1120] border border-white/[0.08] rounded-xl sm:rounded-2xl p-3.5 sm:p-5 shadow-2xl relative select-none">
+                  {/* Browser Bar */}
+                  <div className="flex items-center justify-between pb-2.5 sm:pb-3.5 mb-2.5 sm:mb-3.5 border-b border-white/[0.06]">
+                    <div className="flex items-center gap-1.5 sm:gap-2">
+                      <div className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-white/20" />
+                      <div className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-white/20" />
+                      <div className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-white/20" />
+                    </div>
+                    <div className="text-[9px] sm:text-[10px] text-gray-400 font-mono px-2.5 py-0.5 bg-white/[0.04] rounded-md border border-white/[0.05] truncate max-w-[130px] sm:max-w-none">
+                      mahoraga.ai
+                    </div>
+                    <span className="text-[9px] sm:text-[10px] text-emerald-400 font-semibold px-2 py-0.5 bg-emerald-500/10 rounded-full border border-emerald-500/20 shrink-0">Active</span>
+                  </div>
+
+                  {/* Interactive Scan Vector Selector (Touch scrollable) */}
+                  <div className="flex items-center gap-1.5 mb-3 overflow-x-auto pb-1 scrollbar-none touch-pan-x w-full">
+                    {mahoragaScans.map((scan, i) => (
+                      <button
+                        key={scan.id}
+                        type="button"
+                        onClick={() => {
+                          setMahoragaIndex(i);
+                          triggerHaptic(8);
+                        }}
+                        className={`text-[11px] sm:text-xs px-3 py-1.5 rounded-lg transition-all duration-200 whitespace-nowrap font-medium min-h-[34px] flex items-center shrink-0 ${
+                          mahoragaIndex === i
+                            ? 'bg-white/[0.12] text-white border border-white/[0.16]'
+                            : 'bg-white/[0.02] text-gray-400 hover:text-white hover:bg-white/[0.05] border border-transparent'
+                        }`}
+                      >
+                        {scan.topic}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Mockup Security Console Content */}
+                  <AnimatePresence mode="wait">
+                    <motion.div 
+                      key={activeMahoraga.id}
+                      initial={{ opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.2 }}
+                      className="space-y-2.5 sm:space-y-3"
+                    >
+                      {/* Header bar */}
+                      <div className="flex items-center justify-between bg-white/[0.03] p-2.5 sm:p-3 rounded-xl border border-white/[0.06]">
+                        <div className="flex items-center gap-2.5 overflow-hidden">
+                          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-[#2563EB] shrink-0">
+                            <Terminal size={14} />
+                          </div>
+                          <div className="truncate">
+                            <div className="text-[11px] sm:text-xs font-semibold text-white truncate">Autonomous Security Scan</div>
+                            <div className="text-[9px] sm:text-[10px] text-gray-400 truncate">{activeMahoraga.module}</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-1.5 text-[10px] sm:text-xs text-gray-300 font-mono shrink-0 pl-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          {activeMahoraga.scanTime}
+                        </div>
+                      </div>
+
+                      {/* Finding Card - Stable height to prevent layout shifts */}
+                      <div className="bg-white/[0.02] p-3 sm:p-3.5 rounded-xl border border-white/[0.05] h-[92px] sm:h-[96px] flex flex-col justify-center">
+                        <div className="text-[9px] sm:text-[10px] text-[#2563EB] font-semibold uppercase tracking-wider mb-1 shrink-0 truncate">
+                          Verified Probe • {activeMahoraga.target}
+                        </div>
+                        <p className="text-[11px] sm:text-xs text-gray-200 font-normal leading-relaxed line-clamp-3">
+                          {activeMahoraga.finding}
+                        </p>
+                      </div>
+
+                      {/* Metric Bars — Perfectly aligned equal height */}
+                      <div className="grid grid-cols-3 gap-2 sm:gap-2.5 items-stretch">
+                        <div className="bg-white/[0.02] p-2 sm:p-2.5 rounded-xl border border-white/[0.05] text-center flex flex-col justify-center items-center h-full">
+                          <div className="text-[9px] sm:text-[10px] text-gray-400">CVSS v3.1</div>
+                          <div className="text-sm sm:text-base font-bold text-white mt-0.5">{activeMahoraga.cvss}</div>
+                        </div>
+                        <div className="bg-white/[0.02] p-2 sm:p-2.5 rounded-xl border border-white/[0.05] text-center flex flex-col justify-center items-center h-full">
+                          <div className="text-[9px] sm:text-[10px] text-gray-400">Severity</div>
+                          <div className="text-sm sm:text-base font-bold text-[#2563EB] mt-0.5">{activeMahoraga.severity}</div>
+                        </div>
+                        <div className="bg-white/[0.02] p-2 sm:p-2.5 rounded-xl border border-white/[0.05] text-center flex flex-col justify-center items-center h-full">
+                          <div className="text-[9px] sm:text-[10px] text-gray-400">Proof</div>
+                          <div className="text-sm sm:text-base font-bold text-emerald-400 mt-0.5">{activeMahoraga.evidence}</div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+
+                  <div className="text-[10px] text-gray-500 text-center pt-2 sm:hidden font-mono">
+                    ← Swipe to switch scan modules →
+                  </div>
                 </div>
               </div>
             </div>
